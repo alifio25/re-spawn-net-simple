@@ -8,7 +8,3 @@ Stack: HTML + CSS + PHP + MySQL (Laragon).
 
 ## Akun admin
 admin@respawn.net / admin123
-
-## Yang perlu diisi
-- Nomor WhatsApp: `includes/config.php` (WA_NUMBER)
-- Harga: `harga.php`, alamat dan jam buka: `kontak.php`
