@@ -5,9 +5,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title><?= e($judul ?? 'Home') ?> - Re-spawn Net</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Hanken+Grotesk:wght@400;600&display=swap">
 <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body class="<?= e($kelas ?? '') ?>">
 <header>
   <a class="logo" href="index.php">Re-spawn Net</a>
   <nav>

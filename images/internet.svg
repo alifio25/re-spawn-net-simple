@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" role="img" aria-label="Internet cepat dan stabil">
+<rect width="400" height="260" fill="#10131f"/>
+<path d="M178.8 106.8A30 30 0 0 1 221.2 106.8M161.1 89.1A55 55 0 0 1 238.9 89.1M143.4 71.4A80 80 0 0 1 256.6 71.4" fill="none" stroke="#4cc9f0" stroke-width="8" stroke-linecap="round"/>
+<circle cx="200" cy="128" r="7" fill="#ffb020"/>
+<path d="M140 168L128 130M260 168L272 130" stroke="#3a4262" stroke-width="7" stroke-linecap="round"/>
+<rect x="100" y="168" width="200" height="52" rx="10" fill="#1b2033" stroke="#3a4262" stroke-width="3"/>
+<circle cx="130" cy="194" r="5" fill="#5fd38d"/><circle cx="150" cy="194" r="5" fill="#ffb020"/><circle cx="170" cy="194" r="5" fill="#4cc9f0"/>
+<rect x="230" y="190" width="50" height="8" rx="4" fill="#0b0d14"/>
+</svg>

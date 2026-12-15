@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" role="img" aria-label="PC, monitor, dan headset">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f3a8a"/><stop offset="1" stop-color="#7a2a8f"/></linearGradient></defs>
+<rect width="400" height="260" fill="#10131f"/>
+<ellipse cx="200" cy="244" rx="170" ry="9" fill="#000" opacity=".35"/>
+<rect x="106" y="28" width="208" height="148" rx="8" fill="#1b2033" stroke="#3a4262" stroke-width="3"/>
+<rect x="116" y="38" width="188" height="122" rx="3" fill="url(#g)"/>
+<circle cx="256" cy="80" r="16" fill="#ffb020"/>
+<path d="M116 160 L160 104 L192 138 L224 112 L304 160Z" fill="#0b0d14" opacity=".75"/>
+<rect x="200" y="176" width="20" height="30" fill="#2a3250"/>
+<rect x="160" y="204" width="100" height="9" rx="4" fill="#3a4262"/>
+<rect x="118" y="222" width="150" height="16" rx="4" fill="#1b2033" stroke="#3a4262" stroke-width="2"/>
+<path d="M128 230h130" stroke="#4cc9f0" stroke-width="3" stroke-dasharray="7 5"/>
+<rect x="330" y="74" width="52" height="140" rx="6" fill="#151a2b" stroke="#3a4262" stroke-width="3"/>
+<circle cx="356" cy="96" r="6" fill="#ffb020"/>
+<path d="M340 120h32M340 130h32M340 140h32" stroke="#3a4262" stroke-width="3"/>
+<rect x="340" y="180" width="32" height="4" rx="2" fill="#4cc9f0"/>
+<path d="M22 152C22 84 82 84 82 152" fill="none" stroke="#4cc9f0" stroke-width="7" stroke-linecap="round"/>
+<rect x="12" y="142" width="22" height="48" rx="9" fill="#1b2033" stroke="#ffb020" stroke-width="3"/>
+<rect x="70" y="142" width="22" height="48" rx="9" fill="#1b2033" stroke="#ffb020" stroke-width="3"/>
+<path d="M23 190C23 214 50 216 58 208" fill="none" stroke="#3a4262" stroke-width="4" stroke-linecap="round"/>
+<circle cx="60" cy="207" r="5" fill="#ffb020"/>
+</svg>

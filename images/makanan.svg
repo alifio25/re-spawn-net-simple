@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" role="img" aria-label="Makanan dan minuman">
+<rect width="400" height="260" fill="#10131f"/>
+<ellipse cx="205" cy="240" rx="165" ry="9" fill="#000" opacity=".35"/>
+<path d="M120 96q-10-16 0-30M160 92q-10-16 0-30M200 96q-10-16 0-30" fill="none" stroke="#a6adc2" stroke-width="4" stroke-linecap="round" opacity=".6"/>
+<path d="M70 130H250C250 196 214 222 160 222C106 222 70 196 70 130Z" fill="#e9ecf5"/>
+<path d="M80 158H240" stroke="#ffb020" stroke-width="5"/>
+<ellipse cx="160" cy="130" rx="90" ry="16" fill="#d99a1b"/>
+<path d="M88 128q14-16 28 0t28 0t28 0t28 0t28 0" fill="none" stroke="#ffd36b" stroke-width="5" stroke-linecap="round"/>
+<path d="M96 120q14-14 28 0t28 0t28 0t28 0" fill="none" stroke="#ffe3a0" stroke-width="4" stroke-linecap="round"/>
+<circle cx="128" cy="122" r="16" fill="#fff"/><circle cx="128" cy="122" r="8" fill="#ffb020"/>
+<rect x="176" y="112" width="8" height="5" rx="2" fill="#5fd38d"/><rect x="196" y="120" width="8" height="5" rx="2" fill="#5fd38d"/><rect x="160" y="124" width="8" height="5" rx="2" fill="#5fd38d"/>
+<path d="M290 104H356L346 222H300Z" fill="#4cc9f0" opacity=".9"/>
+<rect x="284" y="94" width="78" height="12" rx="5" fill="#eceef5"/>
+<path d="M334 94L350 48" stroke="#ffb020" stroke-width="6" stroke-linecap="round"/>
+<rect x="304" y="130" width="20" height="20" rx="4" fill="#fff" opacity=".45" transform="rotate(12 314 140)"/>
+<rect x="326" y="160" width="18" height="18" rx="4" fill="#fff" opacity=".45" transform="rotate(-10 335 169)"/>
+</svg>
