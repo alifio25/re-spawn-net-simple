@@ -144,6 +144,15 @@ input { padding: 10px; border-radius: 6px; border: 1px solid var(--line); backgr
 .error { background: #4a1d26; padding: 10px 14px; border-radius: 6px; margin: 12px 0; }
 .ok { background: #1d4a2e; padding: 10px 14px; border-radius: 6px; margin: 12px 0; }
 
+/* dashboard admin */
+.cari { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0 8px; }
+.cari input { flex: 1 1 220px; max-width: 340px; }
+.btn.kecil { padding: 7px 14px; font-size: 14px; }
+.btn.bahaya { background: #ff5d6c; }
+.btn.bahaya:hover { background: #ff7f8b; }
+.tabel-scroll { overflow-x: auto; }
+.aksi-baris { display: flex; flex-wrap: wrap; gap: 8px; }
+
 footer { text-align: center; padding: 18px; background: rgba(11,13,20,.85); border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
 
 @keyframes muncul { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
