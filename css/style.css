@@ -6,6 +6,7 @@
   --muted: #a6adc2;
   --amber: #ffb020;
   --cyan: #4cc9f0;
+  --malam: #a99bff;
   --head: 'Chakra Petch', 'Segoe UI', system-ui, sans-serif;
   --body: 'Hanken Grotesk', 'Segoe UI', system-ui, sans-serif;
 }
@@ -110,6 +111,21 @@ main {
 .fas img { display: block; width: 100%; aspect-ratio: 400 / 260; object-fit: cover; background: #10131f; }
 .fas div { padding: 14px 18px 18px; }
 .fas p { color: var(--muted); margin-top: 2px; }
+
+/* harga: reguler = amber, malam = ungu */
+.paket { --warna: var(--amber); --pudar: rgba(255,176,32,.08); --tepi: rgba(255,176,32,.35); margin-top: 24px; padding: 18px 20px 20px; background: var(--pudar); border: 1px solid var(--tepi); border-radius: 12px; }
+.paket.malam { --warna: var(--malam); --pudar: rgba(169,155,255,.09); --tepi: rgba(169,155,255,.4); }
+.paket h2 { display: flex; align-items: center; gap: 10px; font-size: 1.3rem; margin-bottom: 12px; color: var(--warna); }
+.paket .tanda { width: 14px; height: 14px; border-radius: 4px; background: var(--warna); }
+.paket .bulan { flex: none; }
+.paket table { margin: 0; border-collapse: separate; border-spacing: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: rgba(11,13,20,.55); }
+.paket th { background: rgba(255,255,255,.05); color: var(--muted); font-weight: 600; font-size: .92rem; }
+.paket td { border-bottom: 1px solid var(--line); }
+.paket tbody tr:last-child td { border-bottom: 0; }
+.paket td:first-child { border-left: 4px solid var(--warna); font-weight: 600; }
+.paket .harga { color: var(--warna); font-family: var(--head); font-weight: 700; font-size: 1.05rem; white-space: nowrap; }
+.catatan { display: block; max-width: none; margin-bottom: 12px; padding: 10px 14px; background: rgba(169,155,255,.16); border-left: 4px solid var(--malam); border-radius: 4px 8px 8px 4px; }
+.catatan strong { color: var(--malam); }
 
 /* kontak */
 .kontak { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 28px; margin-top: 18px; align-items: start; }
