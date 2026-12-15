@@ -15,11 +15,13 @@ body {
   font-family: var(--body); color: var(--text); background: var(--ink);
   line-height: 1.65; min-height: 100vh; display: flex; flex-direction: column;
 }
-/* latar belakang: grid poster game */
-body::before {
-  content: ""; position: fixed; inset: 0; z-index: -2;
-  background: url(../images/banner-warnet.jpg) center / cover no-repeat;
-}
+/* latar belakang: tembok poster game yang bergerak pelan (4 baris, arah bergantian) */
+.latar { position: fixed; inset: 0; z-index: -2; overflow: hidden; background: var(--ink); display: flex; flex-direction: column; gap: 4px; }
+.baris { flex: 1; min-height: 0; display: flex; width: max-content; will-change: transform; animation: geser-kiri var(--durasi, 90s) linear infinite; }
+.baris.kanan { animation-name: geser-kanan; }
+.baris img { height: 100%; width: auto; flex: none; display: block; }
+@keyframes geser-kiri { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-33.3333%, 0, 0); } }
+@keyframes geser-kanan { from { transform: translate3d(-33.3333%, 0, 0); } to { transform: translate3d(0, 0, 0); } }
 body::after {
   content: ""; position: fixed; inset: 0; z-index: -1;
   background: linear-gradient(180deg, rgba(11,13,20,.6), rgba(11,13,20,.9));
@@ -30,17 +32,38 @@ body.home::after {
 a { color: var(--cyan); text-decoration: none; }
 a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
 
-header {
-  position: sticky; top: 0; z-index: 10;
-  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
-  padding: 12px 28px; background: rgba(11,13,20,.82); backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--line);
+header { position: sticky; top: 0; z-index: 10; padding: 12px 16px 0; }
+.bar {
+  position: relative; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  max-width: 1040px; margin: 0 auto; padding: 8px 12px 8px 18px;
+  background: rgba(11,13,20,.72); backdrop-filter: blur(10px);
+  border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 8px 28px rgba(0,0,0,.35);
 }
-.logo { font-family: var(--head); font-size: 24px; font-weight: 700; color: var(--amber); letter-spacing: .01em; }
-nav { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 20px; }
-nav a { color: var(--text); font-weight: 600; }
-nav a:hover { color: var(--amber); }
-nav a.btn { color: var(--ink); }
+.logo { display: flex; align-items: center; gap: 10px; font-family: var(--head); font-size: 22px; font-weight: 700; color: var(--text); }
+.logo svg { flex: none; }
+nav { display: flex; align-items: center; gap: 2px; }
+nav a:not(.btn) { position: relative; padding: 10px 14px; font-family: var(--head); font-weight: 600; font-size: 15px; color: var(--muted); transition: color .2s; }
+nav a:not(.btn)::after {
+  content: ""; position: absolute; left: 14px; right: 14px; bottom: 3px; height: 3px; border-radius: 2px;
+  background: rgba(255,255,255,.55); transform: scaleX(0); transform-origin: left; transition: transform .25s ease;
+}
+nav a:not(.btn):hover { color: var(--text); }
+nav a:not(.btn):hover::after { transform: scaleX(1); }
+nav a.aktif { color: var(--amber); }
+nav a.aktif::after { background: var(--amber); transform: scaleX(1); box-shadow: 0 0 12px rgba(255,176,32,.7); }
+nav .btn { margin-left: 8px; padding: 9px 18px; }
+nav .btn.aktif { box-shadow: 0 0 0 3px rgba(255,176,32,.35); }
+.menu-cek { position: absolute; opacity: 0; pointer-events: none; }
+.menu-tombol { display: none; }
+.menu-tombol span, .menu-tombol span::before, .menu-tombol span::after { display: block; width: 22px; height: 2.5px; border-radius: 2px; background: var(--text); transition: transform .2s, background .2s; }
+.menu-tombol span { position: relative; }
+.menu-tombol span::before, .menu-tombol span::after { content: ""; position: absolute; left: 0; }
+.menu-tombol span::before { top: -7px; }
+.menu-tombol span::after { top: 7px; }
+.menu-cek:checked + .menu-tombol span { background: transparent; }
+.menu-cek:checked + .menu-tombol span::before { transform: translateY(7px) rotate(45deg); }
+.menu-cek:checked + .menu-tombol span::after { transform: translateY(-7px) rotate(-45deg); }
+.menu-cek:focus-visible + .menu-tombol { outline: 3px solid var(--cyan); outline-offset: 2px; }
 
 h1, h2, h3 { font-family: var(--head); line-height: 1.15; letter-spacing: -.01em; }
 h1 { font-size: clamp(2rem, 5vw, 3.2rem); margin-bottom: 14px; }
@@ -108,9 +131,20 @@ input { padding: 10px; border-radius: 6px; border: 1px solid var(--line); backgr
 footer { text-align: center; padding: 18px; background: rgba(11,13,20,.85); border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
 
 @keyframes muncul { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: reduce) { .hero-box { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .hero-box, .baris { animation: none; } nav a::after { transition: none; } }
 @media (max-width: 760px) {
-  header { padding: 12px 16px; }
+  header { padding: 10px 12px 0; }
+  .bar { padding: 6px 8px 6px 14px; }
+  .menu-tombol { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 8px; cursor: pointer; }
+  nav {
+    display: none; position: absolute; top: calc(100% + 8px); left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; padding: 8px;
+    background: rgba(11,13,20,.95); backdrop-filter: blur(10px); border: 1px solid var(--line); border-radius: 14px;
+  }
+  .menu-cek:checked ~ nav { display: flex; }
+  nav a:not(.btn) { padding: 12px 16px; }
+  nav a:not(.btn)::after { left: 0; right: auto; top: 10px; bottom: 10px; width: 3px; height: auto; transform: scaleY(0); transform-origin: top; }
+  nav a:not(.btn):hover::after, nav a.aktif::after { transform: scaleY(1); }
+  nav .btn { margin: 6px 4px 4px; text-align: center; }
   main { margin: 16px 12px; padding: 20px; width: auto; }
   .home main { margin: 0; padding: 0 14px; }
   .hero-box { padding: 22px; }
