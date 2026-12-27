@@ -153,6 +153,29 @@ input { padding: 10px; border-radius: 6px; border: 1px solid var(--line); backgr
 .tabel-scroll { overflow-x: auto; }
 .aksi-baris { display: flex; flex-wrap: wrap; gap: 8px; }
 
+/* booking, lencana, event log */
+select { padding: 10px; border-radius: 6px; border: 1px solid var(--line); background: rgba(255,255,255,.06); color: var(--text); font: 400 16px var(--body); }
+select option { background: #141826; color: var(--text); }
+input[type=date] { color-scheme: dark; }
+.form.lebar { max-width: 620px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; }
+.form.lebar .hint, .form.lebar button { grid-column: 1 / -1; }
+.form.lebar button { justify-self: start; }
+.hint { color: var(--muted); font-size: .92rem; max-width: none; }
+.judul-bagian { font-size: 1.3rem; margin: 30px 0 10px; }
+.lencana { display: inline-block; padding: 2px 11px; border-radius: 999px; font-size: .85rem; font-weight: 600; white-space: nowrap; }
+.lencana.berhasil { background: rgba(95,211,141,.18); color: #7be3a6; }
+.lencana.ditolak { background: rgba(255,176,32,.18); color: var(--amber); }
+.lencana.gagal { background: rgba(255,93,108,.2); color: #ff8993; }
+.lencana.batal { background: rgba(255,255,255,.1); color: var(--muted); }
+.subnav { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 18px; }
+.subnav a { padding: 7px 16px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-weight: 600; }
+.subnav a:hover { color: var(--text); border-color: rgba(255,255,255,.4); }
+.subnav a.aktif { background: var(--amber); border-color: var(--amber); color: var(--ink); }
+.nowrap { white-space: nowrap; }
+td small { color: var(--muted); }
+td form { margin: 0; }
+@media (max-width: 760px) { .form.lebar { grid-template-columns: 1fr; } }
+
 footer { text-align: center; padding: 18px; background: rgba(11,13,20,.85); border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
 
 @keyframes muncul { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }

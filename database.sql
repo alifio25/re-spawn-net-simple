@@ -10,3 +10,42 @@ CREATE TABLE IF NOT EXISTS users (
 );
 -- Akun admin: admin@respawn.net / admin123 (ganti setelah login pertama)
 INSERT IGNORE INTO users (nama,email,password,role) VALUES ('Admin','admin@respawn.net','$2y$10$iuA47P5/5l0KweMTQMWbwOYIt6vBTG76KcMrI3pZa5UYkguA69mnS','admin');
+
+
+-- ===== Booking dan event log =====
+-- Satu booking dipecah jadi baris per jam di booking_slot.
+-- Aturan UNIQUE (pc, jam) membuat database sendiri menolak dua booking di PC dan jam yang sama.
+CREATE TABLE IF NOT EXISTS booking (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  user_id INT NOT NULL,
+  pc TINYINT UNSIGNED NOT NULL,
+  paket VARCHAR(20) NOT NULL,
+  harga INT NOT NULL,
+  mulai DATETIME NOT NULL,
+  selesai DATETIME NOT NULL,
+  status ENUM('aktif','batal') NOT NULL DEFAULT 'aktif',
+  dibuat TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS booking_slot (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  booking_id INT NOT NULL,
+  pc TINYINT UNSIGNED NOT NULL,
+  jam DATETIME NOT NULL,
+  UNIQUE KEY unik_pc_jam (pc, jam),
+  FOREIGN KEY (booking_id) REFERENCES booking(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS event_log (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  waktu DATETIME NOT NULL,
+  user_id INT NULL,
+  aktor VARCHAR(100) NOT NULL,
+  aksi VARCHAR(30) NOT NULL,
+  detail VARCHAR(255) NOT NULL DEFAULT '',
+  hasil ENUM('berhasil','ditolak','gagal') NOT NULL,
+  ip VARCHAR(45) NOT NULL DEFAULT '',
+  INDEX (waktu),
+  INDEX (aksi)
+) ENGINE=InnoDB;

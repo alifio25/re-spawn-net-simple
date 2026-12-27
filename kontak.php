@@ -12,9 +12,10 @@ $q = urlencode($lokasi);
     <h2>Jam buka</h2>
     <p>09.00 - 06.00</p>
     <h2>Booking</h2>
-    <p>Mau booking atau tanya-tanya? Hubungi kami lewat WhatsApp.</p>
+    <p>Booking PC bisa langsung lewat website. Untuk tanya-tanya, hubungi kami lewat WhatsApp.</p>
     <div class="aksi">
-      <a class="btn" href="https://wa.me/<?= WA_NUMBER ?>">Chat WhatsApp</a>
+      <a class="btn" href="booking.php">Booking sekarang</a>
+      <a class="btn ghost" href="https://wa.me/<?= WA_NUMBER ?>">Chat WhatsApp</a>
       <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=<?= $q ?>" target="_blank" rel="noopener">Buka di Google Maps</a>
     </div>
   </div>

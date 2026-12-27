@@ -4,7 +4,7 @@
     <h1>Main sampai puas di Re-spawn Net</h1>
     <p>GTA, Valorant, Dota 2, Counter-Strike 2, dan puluhan game lain sudah terpasang. Tinggal datang dan main.</p>
     <div class="aksi">
-      <a class="btn" href="https://wa.me/<?= WA_NUMBER ?>">Booking lewat WhatsApp</a>
+      <a class="btn" href="booking.php">Booking sekarang</a>
       <a class="btn ghost" href="harga.php">Lihat harga</a>
     </div>
   </div>

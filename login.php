@@ -8,9 +8,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   if ($u && password_verify($pw, $u['password'])) {
     session_regenerate_id(true);
     $_SESSION['user'] = ['id' => $u['id'], 'nama' => $u['nama'], 'email' => $u['email'], 'role' => $u['role']];
+    catat('login', 'Login sebagai ' . $u['role'], 'berhasil', $u['email'], $u['id']);
     header('Location: ' . ($u['role'] === 'admin' ? 'admin.php' : 'akun.php')); exit;
   }
   $error = 'Email atau password salah.';
+  catat('login_gagal', 'Percobaan login dengan email: ' . $email, 'gagal', $email !== '' ? $email : 'tamu');
 }
 include 'includes/header.php';
 ?>

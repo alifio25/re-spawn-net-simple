@@ -7,10 +7,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $error = 'Isi semua data dengan benar. Password minimal 6 karakter.';
   } else {
     $cek = $db->prepare('SELECT id FROM users WHERE email = ?'); $cek->bind_param('s', $email); $cek->execute();
-    if ($cek->get_result()->num_rows > 0) { $error = 'Email sudah terdaftar.'; }
+    if ($cek->get_result()->num_rows > 0) { $error = 'Email sudah terdaftar.'; catat('daftar', 'Email sudah terdaftar: ' . $email, 'ditolak', $email); }
     else {
       $hash = password_hash($pw, PASSWORD_DEFAULT);
       $ins = $db->prepare('INSERT INTO users (nama,email,password) VALUES (?,?,?)'); $ins->bind_param('sss', $nama, $email, $hash); $ins->execute();
+      catat('daftar', 'Akun baru: ' . $nama . ' (' . $email . ')', 'berhasil', $email, $db->insert_id);
       header('Location: login.php?daftar=ok'); exit;
     }
   }

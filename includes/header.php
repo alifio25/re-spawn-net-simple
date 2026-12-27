@@ -42,8 +42,9 @@ function nav($href, $teks, $grup = [], $kelas = '') {
       nav('harga.php', 'Harga');
       nav('fasilitas.php', 'Fasilitas');
       nav('kontak.php', 'Kontak');
+      nav('booking.php', 'Booking');
       if (isset($_SESSION['user'])) {
-        nav($_SESSION['user']['role'] === 'admin' ? 'admin.php' : 'akun.php', 'Akun', ['akun.php', 'admin.php']);
+        nav($_SESSION['user']['role'] === 'admin' ? 'admin.php' : 'akun.php', 'Akun', ['akun.php', 'admin.php', 'admin-booking.php', 'admin-log.php']);
         nav('logout.php', 'Logout');
       } else {
         nav('login.php', 'Login');

@@ -1,18 +1,20 @@
 <?php
 $judul = 'Admin'; require 'includes/config.php';
-if (!isset($_SESSION['user']) || $_SESSION['user']['role'] !== 'admin') { header('Location: login.php'); exit; }
-if (empty($_SESSION['csrf'])) $_SESSION['csrf'] = bin2hex(random_bytes(16));
+wajib_admin();
 
-$pesan = ''; $galat = '';
+// pesan hasil aksi sebelumnya (dibawa lewat session setelah redirect)
+$pesan = $_SESSION['flash_ok'] ?? ''; $galat = $_SESSION['flash_err'] ?? '';
+unset($_SESSION['flash_ok'], $_SESSION['flash_err']);
 
 // aksi admin: hapus akun atau reset password (hanya untuk akun pelanggan)
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-  if (!hash_equals($_SESSION['csrf'], $_POST['csrf'] ?? '')) {
+  $pesan = ''; $galat = '';
+  if (!csrf_ok()) {
     $galat = 'Permintaan tidak valid. Muat ulang halaman lalu coba lagi.';
   } else {
     $id = (int)($_POST['id'] ?? 0);
     $aksi = $_POST['aksi'] ?? '';
-    $cek = $db->prepare("SELECT nama FROM users WHERE id = ? AND role = 'pelanggan'");
+    $cek = $db->prepare("SELECT nama,email FROM users WHERE id = ? AND role = 'pelanggan'");
     $cek->bind_param('i', $id); $cek->execute();
     $target = $cek->get_result()->fetch_assoc();
     if (!$target) {
@@ -21,14 +23,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       $q = $db->prepare("DELETE FROM users WHERE id = ? AND role = 'pelanggan'");
       $q->bind_param('i', $id); $q->execute();
       $pesan = 'Akun ' . $target['nama'] . ' sudah dihapus.';
+      catat('hapus_akun', 'Akun ' . $target['nama'] . ' (' . $target['email'] . ') dihapus beserta booking-nya');
     } elseif ($aksi === 'reset') {
       $baru = bin2hex(random_bytes(4)); // password sementara 8 karakter
       $hash = password_hash($baru, PASSWORD_DEFAULT);
       $q = $db->prepare("UPDATE users SET password = ? WHERE id = ? AND role = 'pelanggan'");
       $q->bind_param('si', $hash, $id); $q->execute();
       $pesan = 'Password baru untuk ' . $target['nama'] . ': ' . $baru . ' (catat dan berikan ke pelanggan).';
+      catat('reset_password', 'Password akun ' . $target['nama'] . ' (' . $target['email'] . ') direset');
     }
   }
+  // pindah ke halaman biasa supaya refresh tidak mengulang aksi
+  $_SESSION['flash_ok'] = $pesan; $_SESSION['flash_err'] = $galat;
+  header('Location: admin.php'); exit;
 }
 
 // daftar pelanggan, bisa dicari berdasarkan nama atau email
@@ -45,6 +52,7 @@ if ($cari !== '') {
 include 'includes/header.php';
 ?>
 <h1>Dashboard admin</h1>
+<?php include 'includes/admin-nav.php'; ?>
 <?php if ($pesan): ?><p class="ok"><?= e($pesan) ?></p><?php endif; ?>
 <?php if ($galat): ?><p class="error"><?= e($galat) ?></p><?php endif; ?>
 
@@ -66,13 +74,13 @@ include 'includes/header.php';
     <td><?= e($r['dibuat']) ?></td>
     <td class="aksi-baris">
       <form method="post" onsubmit="return confirm('Reset password akun ini? Password lama tidak berlaku lagi.')">
-        <input type="hidden" name="csrf" value="<?= e($_SESSION['csrf']) ?>">
+        <input type="hidden" name="csrf" value="<?= e(csrf()) ?>">
         <input type="hidden" name="id" value="<?= (int)$r['id'] ?>">
         <input type="hidden" name="aksi" value="reset">
         <button class="btn kecil ghost">Reset password</button>
       </form>
-      <form method="post" onsubmit="return confirm('Hapus akun ini? Tindakan ini tidak bisa dibatalkan.')">
-        <input type="hidden" name="csrf" value="<?= e($_SESSION['csrf']) ?>">
+      <form method="post" onsubmit="return confirm('Hapus akun ini beserta semua booking-nya? Tindakan ini tidak bisa dibatalkan.')">
+        <input type="hidden" name="csrf" value="<?= e(csrf()) ?>">
         <input type="hidden" name="id" value="<?= (int)$r['id'] ?>">
         <input type="hidden" name="aksi" value="hapus">
         <button class="btn kecil bahaya">Hapus</button>

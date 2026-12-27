@@ -1,21 +1,14 @@
 <?php
+require 'includes/paket.php';
 $judul = 'Harga';
 include 'includes/header.php';
 
-// Ubah harga di sini: [nama paket, harga, durasi]
-$reguler = [
-  ['Reguler', 'Rp 8.000', '1 jam'],
-  ['Paket A', 'Rp 23.000', '3 jam'],
-  ['Paket B', 'Rp 35.000', '5 jam'],
-  ['Paket C', 'Rp 50.000', '7 jam'],
-];
-$malam = [
-  ['Paket X', 'Rp 17.000', '3 jam'],
-  ['Paket Y', 'Rp 26.000', '5 jam'],
-];
+// Harga diubah di includes/paket.php
+$reguler = array_filter(PAKET, function ($p) { return !$p['malam']; });
+$malam = array_filter(PAKET, function ($p) { return $p['malam']; });
 ?>
 <h1>Daftar harga</h1>
-<p>Pilih paket sesuai lama mainmu, lalu booking lewat WhatsApp.</p>
+<p>Pilih paket sesuai lama mainmu, lalu booking langsung di website.</p>
 
 <section class="paket reguler">
   <h2><span class="tanda"></span>Paket reguler</h2>
@@ -23,7 +16,7 @@ $malam = [
     <thead><tr><th>Paket</th><th>Harga</th><th>Durasi</th></tr></thead>
     <tbody>
       <?php foreach ($reguler as $p): ?>
-      <tr><td><?= e($p[0]) ?></td><td class="harga"><?= e($p[1]) ?></td><td><?= e($p[2]) ?></td></tr>
+      <tr><td><?= e($p['nama']) ?></td><td class="harga"><?= rupiah($p['harga']) ?></td><td><?= (int)$p['jam'] ?> jam</td></tr>
       <?php endforeach; ?>
     </tbody>
   </table>
@@ -39,11 +32,11 @@ $malam = [
     <thead><tr><th>Paket</th><th>Harga</th><th>Durasi</th></tr></thead>
     <tbody>
       <?php foreach ($malam as $p): ?>
-      <tr><td><?= e($p[0]) ?></td><td class="harga"><?= e($p[1]) ?></td><td><?= e($p[2]) ?></td></tr>
+      <tr><td><?= e($p['nama']) ?></td><td class="harga"><?= rupiah($p['harga']) ?></td><td><?= (int)$p['jam'] ?> jam</td></tr>
       <?php endforeach; ?>
     </tbody>
   </table>
 </section>
 
-<div class="aksi"><a class="btn" href="https://wa.me/<?= WA_NUMBER ?>">Booking lewat WhatsApp</a></div>
+<div class="aksi"><a class="btn" href="booking.php">Booking sekarang</a></div>
 <?php include 'includes/footer.php'; ?>

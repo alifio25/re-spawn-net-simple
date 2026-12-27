@@ -8,6 +8,7 @@ include 'includes/header.php';
   <tr><th>Nama</th><td><?= e($_SESSION['user']['nama']) ?></td></tr>
   <tr><th>Email</th><td><?= e($_SESSION['user']['email']) ?></td></tr>
 </table>
-<p>Mau booking PC? <a href="https://wa.me/<?= WA_NUMBER ?>">Hubungi kami via WhatsApp</a>.</p>
+<p>Mau main? Booking PC langsung dari website.</p>
+<p><a class="btn" href="booking.php">Booking sekarang</a></p>
 <p><a class="btn" href="logout.php">Logout</a></p>
 <?php include 'includes/footer.php'; ?>
