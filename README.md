@@ -1,15 +1,118 @@
-# Re-spawn Net (versi simpel)
-Stack: HTML + CSS + PHP + MySQL (Laragon).
+# Re-spawn Net
 
-## Cara jalankan
-1. Salin folder `respawn-net` ke folder `www` milik Laragon (contoh: `D:\laragon\www\`)
-2. Start Laragon, buka phpMyAdmin, tab Import, pilih `database.sql` (kalau sudah pernah import, import ulang aman: data lama tidak hilang)
-3. Buka http://localhost/respawn-net
+Website warnet (warung internet) gaming dengan fitur booking PC, pencegah booking bentrok, dan event log. Dibuat sebagai tugas kuliah Teknik Informatika, Universitas Muhammadiyah Bengkulu, dengan teknologi yang sederhana: HTML, CSS, PHP, dan MySQL.
 
-## Akun admin
-admin@respawn.net / admin123
+## Fitur
 
-## Booking dan event log
-- Pelanggan booking lewat website: pilih paket, tanggal, jam mulai, dan nomor PC (20 PC). Harga, jumlah PC, dan jam buka diatur di `includes/paket.php`.
-- Booking bentrok (PC dan jam yang sama) ditolak otomatis oleh database lewat aturan UNIQUE pada tabel `booking_slot`. Satu booking disimpan dalam satu transaksi, jadi kalau satu jam saja bentrok, seluruh booking dibatalkan.
-- Event log (tabel `event_log`) mencatat daftar, login, logout, booking (berhasil dan ditolak), pembatalan, reset password, dan hapus akun. Admin melihatnya di halaman Event log.
+**Pengunjung**
+- Beranda, daftar harga, fasilitas, dan kontak (dengan peta Google Maps).
+- Daftar akun dan login.
+
+**Pelanggan (setelah login)**
+- Booking PC: pilih paket, tanggal, jam mulai, dan nomor PC (1 sampai 20).
+- Melihat riwayat booking beserta statusnya, dan membatalkan booking yang belum dimulai.
+
+**Admin**
+- Kelola pelanggan: cari, reset password, dan hapus akun.
+- Melihat semua booking, memfilter berdasarkan tanggal, dan membatalkan booking.
+- Melihat event log dengan filter hasil dan aksi.
+
+## Teknologi
+
+| Bagian | Yang dipakai |
+| :-- | :-- |
+| Tampilan | HTML dan CSS (tanpa framework) |
+| Server | PHP 8 |
+| Database | MySQL (dikelola lewat phpMyAdmin) |
+| Lingkungan lokal | Laragon |
+
+## Cara menjalankan
+
+1. Pasang [Laragon](https://laragon.org), lalu klik **Start All**.
+2. Unduh proyek ini (**Code > Download ZIP**, atau `git clone`), lalu taruh di folder `www` milik Laragon, misalnya `D:\laragon\www\respawn-net`. Pastikan `index.php` langsung berada di dalam folder proyek.
+3. Buka phpMyAdmin (`http://localhost/phpmyadmin`, user `root`, password kosong), klik **Import**, lalu pilih `database.sql`. File ini membuat database `respawn_net`, semua tabel, dan akun admin. Mengimpor ulang aman dilakukan: data yang sudah ada tidak dihapus.
+4. Buka `http://localhost/respawn-net`.
+
+Pengaturan koneksi database dan nomor WhatsApp ada di `includes/config.php`. Pengaturan bawaan sudah cocok dengan Laragon.
+
+## Akun demo
+
+| Peran | Email | Password |
+| :-- | :-- | :-- |
+| Admin | `admin@respawn.net` | `admin123` |
+
+Akun ini hanya untuk demo di komputer lokal. Pelanggan dibuat lewat halaman **Daftar**.
+
+## Struktur proyek
+
+```
+respawn-net/
+├── index.php, harga.php, fasilitas.php, kontak.php   halaman publik
+├── daftar.php, login.php, logout.php, akun.php       akun pengguna
+├── booking.php                                       booking oleh pelanggan
+├── admin.php, admin-booking.php, admin-log.php       dashboard admin
+├── database.sql                                      skema database dan akun admin
+├── css/style.css                                     seluruh gaya tampilan
+├── images/                                           gambar fasilitas dan latar poster game
+└── includes/
+    ├── config.php                                    koneksi database, sesi, dan pencatatan log
+    ├── paket.php                                     data paket, harga, jumlah PC, dan aturan jam
+    ├── header.php, footer.php, admin-nav.php         bagian halaman yang dipakai bersama
+```
+
+## Aturan booking
+
+- Warnet punya **20 PC** dan buka **09.00 sampai 06.00**.
+- Booking dipilih per jam mulai dan tidak boleh melewati jam tutup 06.00.
+- **Paket malam** (Paket X dan Y) hanya bisa dipesan atau diambil pukul **22.00**.
+- Booking maksimal 7 hari ke depan, dan jam yang sudah lewat tidak bisa dipilih.
+- Booking yang sudah dimulai tidak bisa dibatalkan oleh pelanggan.
+
+Harga, durasi paket, jumlah PC, dan jam buka diatur di satu tempat: `includes/paket.php`.
+
+## Basis data
+
+| Tabel | Fungsi |
+| :-- | :-- |
+| `users` | Akun pelanggan dan admin. Password disimpan dalam bentuk hash. |
+| `booking` | Satu baris per booking: pelanggan, PC, paket, harga, waktu mulai dan selesai, status. |
+| `booking_slot` | Satu baris per jam yang dipakai sebuah booking. Dipakai untuk mencegah bentrok. |
+| `event_log` | Catatan kejadian penting di sistem. |
+
+## Penanganan booking bentrok
+
+Bagaimana kalau dua orang memesan PC dan jam yang sama pada saat bersamaan?
+
+1. Setiap booking dipecah menjadi baris per jam di tabel `booking_slot`.
+2. Tabel itu punya aturan `UNIQUE (pc, jam)`, jadi **database sendiri menolak** dua baris dengan PC dan jam yang sama, termasuk kalau kedua permintaan masuk hampir bersamaan.
+3. Seluruh booking disimpan dalam **satu transaksi**. Kalau satu jam saja bentrok, seluruh booking dibatalkan (rollback), sehingga tidak ada booking yang tersimpan setengah.
+4. Pemesan pertama berhasil, pemesan kedua mendapat pesan penolakan, dan keduanya tercatat di event log.
+
+## Event log
+
+Event log mencatat siapa melakukan apa, kapan, dan hasilnya. Berbeda dengan tabel biasa yang menyimpan keadaan saat ini, log menyimpan **sejarah kejadian**: booking yang dibatalkan hilang dari daftar slot, tetapi catatannya tetap ada.
+
+**Kolom:** waktu, user_id, pelaku (email), aksi, detail, hasil (`berhasil`, `ditolak`, atau `gagal`), dan alamat IP.
+
+**Kejadian yang dicatat:** daftar akun, login, login gagal, logout, booking (berhasil, ditolak karena aturan atau bentrok, dan gagal), pembatalan booking oleh pelanggan maupun admin, reset password, dan hapus akun.
+
+**Rancangan:**
+- Password tidak pernah dicatat. Login gagal hanya mencatat email yang diketik.
+- Pelaku disimpan sebagai teks email, sehingga catatan tetap terbaca setelah akunnya dihapus.
+- Pencatatan dilakukan di luar transaksi booking, supaya penolakan akibat bentrok tetap tersimpan walaupun transaksinya dibatalkan.
+- Kalau pencatatan gagal, website tetap berjalan agar pelanggan tidak ikut terganggu.
+- Hanya admin yang bisa melihat log, dan tidak ada fitur untuk mengubah atau menghapusnya dari website.
+
+## Keamanan
+
+- Password di-hash dengan `password_hash`.
+- Semua query memakai prepared statement.
+- Aksi yang mengubah data (booking, batal, hapus akun, reset password) dilindungi token CSRF.
+- Halaman admin hanya bisa dibuka oleh akun berperan admin.
+
+## Keterbatasan
+
+- Event log belum tahan manipulasi jika seseorang mengakses database langsung.
+- Tampilan log dibatasi 200 kejadian terbaru, tanpa halaman berikutnya, ekspor, atau penghapusan data lama.
+- Belum ada fitur ganti password dan lupa password. Admin dapat mereset password pelanggan dari dashboard.
+- Pembayaran dilakukan di warnet, tidak ada pembayaran online.
