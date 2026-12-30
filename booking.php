@@ -76,7 +76,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   header('Location: booking.php'); exit;
 }
 
-$q = $db->prepare('SELECT b.id,b.pc,b.paket,b.harga,b.mulai,b.selesai,b.status,s.menit_pakai,s.menit_sisa FROM booking b LEFT JOIN booking_selesai_awal s ON s.booking_id = b.id WHERE b.user_id = ? ORDER BY b.mulai DESC LIMIT 20');
+$q = $db->prepare('SELECT b.id,b.pc,b.paket,b.harga,b.mulai,b.selesai,b.status,s.menit_pakai,s.menit_sisa FROM booking b LEFT JOIN booking_selesai_awal s ON s.booking_id = b.id WHERE b.user_id = ? ORDER BY b.id DESC LIMIT 20');
 $q->bind_param('i', $uid); $q->execute();
 $riwayat = $q->get_result();
 $malamKunci = array_keys(array_filter(PAKET, function ($p) { return $p['malam']; }));

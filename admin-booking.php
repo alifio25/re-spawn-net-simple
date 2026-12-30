@@ -80,7 +80,7 @@ if ($pakaiTgl) {
   $q = $db->prepare($dasar . ' WHERE DATE(b.mulai) = ? ORDER BY b.mulai, b.pc');
   $q->bind_param('s', $tgl); $q->execute();
 } else {
-  $q = $db->prepare($dasar . ' ORDER BY b.mulai DESC LIMIT 100');
+  $q = $db->prepare($dasar . ' ORDER BY b.id DESC LIMIT 100');
   $q->execute();
 }
 $rows = $q->get_result();
