@@ -1,5 +1,5 @@
 <?php
-$judul = 'Booking'; require 'includes/config.php'; require 'includes/paket.php';
+$judul = 'Booking'; require 'includes/config.php'; require 'includes/paket.php'; require 'includes/akhiri.php';
 wajib_login();
 if ($_SESSION['user']['role'] === 'admin') { header('Location: admin-booking.php'); exit; }
 $uid = (int)$_SESSION['user']['id'];
@@ -32,6 +32,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       $pesan = 'Booking dibatalkan: ' . $ringkas . '.';
       catat('booking_batal', 'Booking #' . $id . ' dibatalkan: ' . $ringkas);
     }
+
+  } elseif (($_POST['aksi'] ?? '') === 'akhiri') {
+    // ---- pulang sebelum waktunya: akhiri booking sendiri, sisa waktu hangus ----
+    [$galat, $pesan] = akhiri_lebih_awal($db, (int)($_POST['id'] ?? 0), $_SESSION['user']['email'], $uid);
 
   } else {
     // ---- buat booking baru ----
@@ -133,6 +137,13 @@ include 'includes/header.php';
         <input type="hidden" name="aksi" value="batal">
         <button class="btn kecil bahaya">Batalkan</button>
       </form>
+      <?php elseif ($r['status'] === 'aktif' && $r['menit_pakai'] === null && strtotime($r['mulai']) <= time() && strtotime($r['selesai']) > time()): ?>
+      <form method="post" onsubmit="return confirm('Selesai sekarang? Sisa waktu booking ini hangus dan tidak dikembalikan.')">
+        <input type="hidden" name="csrf" value="<?= e(csrf()) ?>">
+        <input type="hidden" name="id" value="<?= (int)$r['id'] ?>">
+        <input type="hidden" name="aksi" value="akhiri">
+        <button class="btn kecil ghost">Selesai sekarang</button>
+      </form>
       <?php endif; ?>
     </td>
   </tr>
@@ -140,6 +151,7 @@ include 'includes/header.php';
   <?php if (!$ada): ?><tr><td colspan="7">Belum ada booking.</td></tr><?php endif; ?>
 </table>
 </div>
+<p class="hint">Harus pulang sebelum waktunya? Klik <strong>Selesai sekarang</strong> pada booking yang sedang berlangsung. Sisa waktunya hangus dan tidak dikembalikan, tetapi tercatat dengan jelas.</p>
 
 <script>
 // paket malam hanya bisa mulai pukul 22.00, jadi jamnya diisi otomatis

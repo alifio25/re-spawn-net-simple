@@ -11,6 +11,7 @@ Website warnet (warung internet) gaming dengan fitur booking PC, pencegah bookin
 **Pelanggan (setelah login)**
 - Booking PC: pilih paket, tanggal, jam mulai, dan nomor PC (1 sampai 20).
 - Melihat riwayat booking beserta statusnya, dan membatalkan booking yang belum dimulai.
+- Menekan **Selesai sekarang** kalau harus pulang sebelum waktu booking habis.
 
 **Admin**
 - Kelola pelanggan: cari, reset password, dan hapus akun.
@@ -94,11 +95,11 @@ Bagaimana kalau dua orang memesan PC dan jam yang sama pada saat bersamaan?
 
 Contoh: booking 1 jam, tetapi pelanggan selesai di menit ke-20 karena ada urusan mendesak.
 
-1. Admin membuka **Akun > Booking** dan klik **Akhiri lebih awal** pada booking yang sedang berlangsung.
+1. Pelanggan menekan **Selesai sekarang** pada booking yang sedang berlangsung di halaman **Booking**. Admin juga bisa melakukannya lewat **Akun > Booking** dengan tombol **Akhiri lebih awal**.
 2. Sistem menghitung pemakaian sebenarnya (misalnya 20 menit), sisa waktu (40 menit), dan nilai sisa secara proporsional dari harga paket.
 3. **Kebijakan: sisa waktu hangus.** Tidak ada pengembalian uang atau saldo. Nilai sisa dihitung hanya sebagai catatan.
 4. Jam penuh berikutnya yang belum terpakai (untuk paket multi-jam) dilepas, sehingga PC bisa dipesan orang lain.
-5. Semuanya disimpan di tabel `booking_selesai_awal` dan dicatat di event log: siapa yang mengakhiri, pemakaian, sisa, dan keputusannya. Pelanggan juga melihat keterangannya di halaman **Booking**.
+5. Semuanya disimpan di tabel `booking_selesai_awal` dan dicatat di event log: siapa yang mengakhiri (pelanggan atau admin), pemakaian, sisa, dan keputusannya. Admin dan pelanggan sama-sama melihat keterangannya di tabel booking, jadi admin tetap bisa memeriksa.
 
 Satu booking hanya bisa diakhiri sekali, dan booking yang sudah diakhiri lebih awal tidak bisa dibatalkan lagi.
 
