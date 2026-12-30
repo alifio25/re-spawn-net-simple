@@ -59,10 +59,21 @@ function hitung_slot($kunci, $tanggal, $jamMulai, $sekarang) {
   return [null, $slot];
 }
 
+// Menghitung pemakaian dan sisa waktu booking yang diakhiri lebih awal.
+// Nilai sisa dihitung proporsional dari harga paket (hanya untuk catatan, sisa waktu hangus).
+function hitung_sisa($mulai, $selesai, $harga, $sekarang) {
+  $m = strtotime($mulai); $s = strtotime($selesai);
+  $total = max(1, (int)round(($s - $m) / 60));
+  $pakai = max(0, min($total, (int)floor(($sekarang - $m) / 60)));
+  $sisa = $total - $pakai;
+  return ['total' => $total, 'pakai' => $pakai, 'sisa' => $sisa, 'nilai' => (int)round($harga * $sisa / $total)];
+}
+
 // [teks, kelas warna] untuk status sebuah booking
-function label_status($status, $mulai, $selesai, $sekarang = null) {
+function label_status($status, $mulai, $selesai, $sekarang = null, $awal = false) {
   $sekarang = $sekarang ?? time();
   if ($status === 'batal') return ['dibatalkan', 'batal'];
+  if ($awal) return ['selesai lebih awal', 'ditolak'];
   if (strtotime($selesai) <= $sekarang) return ['selesai', 'batal'];
   if (strtotime($mulai) <= $sekarang) return ['berlangsung', 'berhasil'];
   return ['terjadwal', 'berhasil'];

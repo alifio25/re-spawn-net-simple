@@ -9,6 +9,7 @@ const AKSI_LOG = [
   'logout' => 'Logout',
   'booking' => 'Booking',
   'booking_batal' => 'Pembatalan booking',
+  'booking_selesai_awal' => 'Selesai lebih awal',
   'reset_password' => 'Reset password',
   'hapus_akun' => 'Hapus akun',
 ];

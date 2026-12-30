@@ -15,6 +15,7 @@ Website warnet (warung internet) gaming dengan fitur booking PC, pencegah bookin
 **Admin**
 - Kelola pelanggan: cari, reset password, dan hapus akun.
 - Melihat semua booking, memfilter berdasarkan tanggal, dan membatalkan booking.
+- Mengakhiri booking lebih awal kalau pelanggan pulang sebelum waktunya.
 - Melihat event log dengan filter hasil dan aksi.
 
 ## Teknologi
@@ -77,6 +78,7 @@ Harga, durasi paket, jumlah PC, dan jam buka diatur di satu tempat: `includes/pa
 | `users` | Akun pelanggan dan admin. Password disimpan dalam bentuk hash. |
 | `booking` | Satu baris per booking: pelanggan, PC, paket, harga, waktu mulai dan selesai, status. |
 | `booking_slot` | Satu baris per jam yang dipakai sebuah booking. Dipakai untuk mencegah bentrok. |
+| `booking_selesai_awal` | Catatan booking yang diakhiri sebelum waktunya: pemakaian, sisa waktu, dan nilai sisa. |
 | `event_log` | Catatan kejadian penting di sistem. |
 
 ## Penanganan booking bentrok
@@ -88,13 +90,25 @@ Bagaimana kalau dua orang memesan PC dan jam yang sama pada saat bersamaan?
 3. Seluruh booking disimpan dalam **satu transaksi**. Kalau satu jam saja bentrok, seluruh booking dibatalkan (rollback), sehingga tidak ada booking yang tersimpan setengah.
 4. Pemesan pertama berhasil, pemesan kedua mendapat pesan penolakan, dan keduanya tercatat di event log.
 
+## Pelanggan pulang sebelum waktunya
+
+Contoh: booking 1 jam, tetapi pelanggan selesai di menit ke-20 karena ada urusan mendesak.
+
+1. Admin membuka **Akun > Booking** dan klik **Akhiri lebih awal** pada booking yang sedang berlangsung.
+2. Sistem menghitung pemakaian sebenarnya (misalnya 20 menit), sisa waktu (40 menit), dan nilai sisa secara proporsional dari harga paket.
+3. **Kebijakan: sisa waktu hangus.** Tidak ada pengembalian uang atau saldo. Nilai sisa dihitung hanya sebagai catatan.
+4. Jam penuh berikutnya yang belum terpakai (untuk paket multi-jam) dilepas, sehingga PC bisa dipesan orang lain.
+5. Semuanya disimpan di tabel `booking_selesai_awal` dan dicatat di event log: siapa yang mengakhiri, pemakaian, sisa, dan keputusannya. Pelanggan juga melihat keterangannya di halaman **Booking**.
+
+Satu booking hanya bisa diakhiri sekali, dan booking yang sudah diakhiri lebih awal tidak bisa dibatalkan lagi.
+
 ## Event log
 
 Event log mencatat siapa melakukan apa, kapan, dan hasilnya. Berbeda dengan tabel biasa yang menyimpan keadaan saat ini, log menyimpan **sejarah kejadian**: booking yang dibatalkan hilang dari daftar slot, tetapi catatannya tetap ada.
 
 **Kolom:** waktu, user_id, pelaku (email), aksi, detail, hasil (`berhasil`, `ditolak`, atau `gagal`), dan alamat IP.
 
-**Kejadian yang dicatat:** daftar akun, login, login gagal, logout, booking (berhasil, ditolak karena aturan atau bentrok, dan gagal), pembatalan booking oleh pelanggan maupun admin, reset password, dan hapus akun.
+**Kejadian yang dicatat:** daftar akun, login, login gagal, logout, booking (berhasil, ditolak karena aturan atau bentrok, dan gagal), pembatalan booking oleh pelanggan maupun admin, booking yang diakhiri lebih awal, reset password, dan hapus akun.
 
 **Rancangan:**
 - Password tidak pernah dicatat. Login gagal hanya mencatat email yang diketik.

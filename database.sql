@@ -49,3 +49,18 @@ CREATE TABLE IF NOT EXISTS event_log (
   INDEX (waktu),
   INDEX (aksi)
 ) ENGINE=InnoDB;
+
+
+-- ===== Booking yang diakhiri lebih awal =====
+-- Satu baris per booking yang diakhiri sebelum waktunya. Sisa waktu hangus (tidak dikembalikan), hanya dicatat.
+CREATE TABLE IF NOT EXISTS booking_selesai_awal (
+  booking_id INT PRIMARY KEY,
+  selesai_aktual DATETIME NOT NULL,
+  menit_pakai INT NOT NULL,
+  menit_sisa INT NOT NULL,
+  nilai_sisa INT NOT NULL,
+  kebijakan VARCHAR(20) NOT NULL DEFAULT 'hangus',
+  admin VARCHAR(100) NOT NULL,
+  dicatat DATETIME NOT NULL,
+  FOREIGN KEY (booking_id) REFERENCES booking(id) ON DELETE CASCADE
+) ENGINE=InnoDB;

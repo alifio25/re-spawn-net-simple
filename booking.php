@@ -76,7 +76,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   header('Location: booking.php'); exit;
 }
 
-$q = $db->prepare('SELECT id,pc,paket,harga,mulai,selesai,status FROM booking WHERE user_id = ? ORDER BY mulai DESC LIMIT 20');
+$q = $db->prepare('SELECT b.id,b.pc,b.paket,b.harga,b.mulai,b.selesai,b.status,s.menit_pakai,s.menit_sisa FROM booking b LEFT JOIN booking_selesai_awal s ON s.booking_id = b.id WHERE b.user_id = ? ORDER BY b.mulai DESC LIMIT 20');
 $q->bind_param('i', $uid); $q->execute();
 $riwayat = $q->get_result();
 $malamKunci = array_keys(array_filter(PAKET, function ($p) { return $p['malam']; }));
@@ -117,14 +117,14 @@ include 'includes/header.php';
 <div class="tabel-scroll">
 <table>
   <tr><th>Paket</th><th>PC</th><th>Mulai</th><th>Selesai</th><th>Harga</th><th>Status</th><th>Aksi</th></tr>
-  <?php $ada = false; while ($r = $riwayat->fetch_assoc()): $ada = true; [$teks, $kls] = label_status($r['status'], $r['mulai'], $r['selesai']); ?>
+  <?php $ada = false; while ($r = $riwayat->fetch_assoc()): $ada = true; [$teks, $kls] = label_status($r['status'], $r['mulai'], $r['selesai'], null, $r['menit_pakai'] !== null); ?>
   <tr>
     <td><?= e(nama_paket($r['paket'])) ?></td>
     <td><?= (int)$r['pc'] ?></td>
     <td><?= e(waktu_tampil($r['mulai'])) ?></td>
     <td><?= e(waktu_tampil($r['selesai'])) ?></td>
     <td><?= rupiah($r['harga']) ?></td>
-    <td><span class="lencana <?= e($kls) ?>"><?= e($teks) ?></span></td>
+    <td><span class="lencana <?= e($kls) ?>"><?= e($teks) ?></span><?php if ($r['menit_pakai'] !== null): ?><br><small>dipakai <?= (int)$r['menit_pakai'] ?> menit, sisa <?= (int)$r['menit_sisa'] ?> menit hangus</small><?php endif; ?></td>
     <td>
       <?php if ($r['status'] === 'aktif' && strtotime($r['mulai']) > time()): ?>
       <form method="post" onsubmit="return confirm('Batalkan booking ini?')">
